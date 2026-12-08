@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ active.title }} — Nexa{% endblock %}
+{% block body_class %}workspace-page chat-page{% endblock %}
+{% block content %}
+<main class="workspace-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head"><span class="eyebrow">{% if is_fa %}فضای کاری شما{% else %}YOUR WORKSPACE{% endif %}</span><button class="icon-button mobile-close" id="sidebar-close" aria-label="Close sidebar">×</button></div>
+    <a class="button button-dark new-chat" href="{% url 'new_conversation' %}"><span>＋</span>{% if is_fa %}گفت‌وگوی تازه{% else %}New conversation{% endif %}</a>
+    <div class="sidebar-section-label">{% if is_fa %}گفت‌وگوها{% else %}CONVERSATIONS{% endif %}</div>
+    <div class="conversation-list">
+      {% for conversation in conversations %}
+        <div class="conversation-item {% if conversation.pk == active.pk %}current{% endif %}"><a href="{% url 'conversation' conversation.pk %}"><span class="conversation-dot"></span><span class="conversation-title">{{ conversation.title }}</span></a><div class="conversation-actions"><button class="mini-action rename-chat" data-id="{{ conversation.pk }}" data-title="{{ conversation.title|escape }}" title="Rename">✎</button><button class="mini-action delete-chat" data-id="{{ conversation.pk }}" title="Delete">×</button></div></div>
+      {% empty %}<p class="sidebar-empty">{% if is_fa %}هنوز گفت‌وگویی ندارید.{% else %}No conversations yet.{% endif %}</p>{% endfor %}
+    </div>
+    <div class="sidebar-foot"><span class="status-dot"></span><span>{% if is_fa %}محیط شخصی شما{% else %}Private workspace{% endif %}</span><span class="sidebar-version">v1.0</span></div>
+  </aside>
+  <section class="work-main chat-work-main">
+    <div class="workspace-toolbar"><button class="icon-button mobile-menu" id="sidebar-open" aria-label="Open sidebar">☰</button><div class="breadcrumb"><a href="{% url 'home' %}">{% if is_fa %}فضای کاری{% else %}Workspace{% endif %}</a><span>/</span><strong id="active-title">{{ active.title }}</strong></div><div class="toolbar-spacer"></div><span class="model-badge"><i style="--model-accent:{{ active_model.accent|default:'#8b927e' }}"></i>{{ active.model_label }}</span></div>
+    <div class="chat-model-row"><span class="section-kicker">{% if is_fa %}مدل فعال{% else %}ACTIVE MODEL{% endif %}</span><div class="chat-model-options">{% for model in free_models %}<button type="button" class="chat-model-pill {% if model.id == active.model_id %}selected{% endif %}" data-model-id="{{ model.id }}" data-model-name="{{ model.name }}" style="--model-accent:{{ model.accent }}"><span></span>{{ model.name }}</button>{% endfor %}</div></div>
+    <div class="chat-thread" id="chat-thread" data-send-url="{% url 'send_message' active.pk %}" data-conversation-id="{{ active.pk }}">
+      {% for msg in chat_messages %}
+        <article class="chat-message {% if msg.role == 'user' %}from-user{% else %}from-assistant{% endif %}"><div class="message-label">{% if msg.role == 'user' %}{% if is_fa %}شما{% else %}You{% endif %}{% else %}{{ active.model_label }}{% endif %}</div><div class="message-bubble">{{ msg.content|linebreaksbr }}</div></article>
+      {% empty %}
+        <div class="thread-empty"><div class="empty-index">N<span>.</span></div><p class="section-kicker">{% if is_fa %}گفت‌وگوی تازه{% else %}A FRESH PAGE{% endif %}</p><h1>{% if is_fa %}از کجا شروع کنیم؟{% else %}What’s on your mind?{% endif %}</h1><p>{% if is_fa %}هر ایده، سؤال یا مسئله‌ای را اینجا بنویس.{% else %}A question, a rough idea, a problem to untangle — start anywhere.{% endif %}</p></div>
+      {% endfor %}
+    </div>
+    <form class="composer" id="chat-form">
+      {% csrf_token %}<textarea id="chat-input" rows="1" maxlength="12000" placeholder="{% if is_fa %}پیامت را اینجا بنویس...{% else %}Write a message...{% endif %}"></textarea><button class="send-button" type="submit" aria-label="Send message">↑</button>
+      <div class="composer-foot"><span>{% if is_fa %}پاسخ‌ها ممکن است دقیق نباشند؛ اطلاعات مهم را بررسی کن.{% else %}AI can make mistakes. Check important information.{% endif %}</span><span>ENTER ↵</span></div>
+    </form>
+  </section>
+</main>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'chat/js/workspace.js' %}"></script><script src="{% static 'chat/js/conversation.js' %}"></script>{% endblock %}

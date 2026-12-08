@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{% if is_fa %}ورود — Nexa{% else %}Sign in — Nexa{% endif %}{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block content %}
+<main class="auth-layout">
+  <section class="auth-story"><a class="brand brand-large" href="{% url 'home' %}"><span class="brand-mark"><i></i><i></i><i></i></span><span>Nexa</span></a><span class="section-kicker">{% if is_fa %}خوش برگشتی{% else %}GOOD TO HAVE YOU BACK{% endif %}</span><h1>{% if is_fa %}ادامه بده،<br><em>از همان‌جا.</em>{% else %}Pick up<br><em>where you left off.</em>{% endif %}</h1><p>{% if is_fa %}گفت‌وگوهایت منتظرند؛ وارد شو و مسیرت را ادامه بده.{% else %}Your ideas and conversations are right where you left them.{% endif %}</p><div class="story-foot">NEXA STUDIO <span>—</span> EN / FA</div></section>
+  <section class="auth-panel"><div class="auth-heading"><span class="section-kicker">{% if is_fa %}حساب کاربری{% else %}YOUR ACCOUNT{% endif %}</span><h2>{% if is_fa %}ورود به Nexa{% else %}Sign in to Nexa{% endif %}</h2><p>{% if is_fa %}با نام کاربری یا ایمیل و رمز عبور وارد شو.{% else %}Use your username or email and password.{% endif %}</p></div>
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <form method="post" class="auth-form">{% csrf_token %}<label>{% if is_fa %}نام کاربری یا ایمیل{% else %}Username or email{% endif %}<input name="username" autocomplete="username" required autofocus placeholder="{% if is_fa %}نام کاربری یا ایمیل{% else %}Username or email{% endif %}"></label><label>{% if is_fa %}رمز عبور{% else %}Password{% endif %}<input type="password" name="password" autocomplete="current-password" required></label><button class="button button-dark button-full" type="submit">{% if is_fa %}ورود{% else %}Sign in{% endif %}<span>↗</span></button></form>
+    <p class="auth-switch">{% if is_fa %}حساب نداری؟{% else %}New to Nexa?{% endif %} <a href="{% url 'register' %}">{% if is_fa %}حساب بساز{% else %}Create an account{% endif %}</a></p>
+  </section>
+</main>
+{% endblock %}

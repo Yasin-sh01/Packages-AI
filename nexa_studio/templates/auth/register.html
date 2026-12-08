@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if is_fa %}ساخت حساب — Nexa{% else %}Create account — Nexa{% endif %}{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block content %}
+<main class="auth-layout">
+  <section class="auth-story"><a class="brand brand-large" href="{% url 'home' %}"><span class="brand-mark"><i></i><i></i><i></i></span><span>Nexa</span></a><span class="section-kicker">{% if is_fa %}یک فضای شخصی برای ایده‌ها{% else %}A PERSONAL SPACE FOR IDEAS{% endif %}</span><h1>{% if is_fa %}شروع خوب،<br><em>با یک فکر خوب.</em>{% else %}Make room<br><em>for better thinking.</em>{% endif %}</h1><p>{% if is_fa %}حساب بساز تا گفت‌وگوهایت ذخیره شوند و هر وقت خواستی ادامه‌شان بدهی.{% else %}Create an account to keep your conversations together and return whenever you’re ready.{% endif %}</p><div class="story-foot">NEXA STUDIO <span>—</span> EN / FA</div></section>
+  <section class="auth-panel"><div class="auth-heading"><span class="section-kicker">{% if is_fa %}مرحلهٔ اول{% else %}STEP 01 OF 02{% endif %}</span><h2>{% if is_fa %}ساخت حساب{% else %}Create your account{% endif %}</h2><p>{% if is_fa %}ابتدا اطلاعاتت را وارد کن؛ سپس ایمیلت را تأیید می‌کنیم.{% else %}Enter your details. We’ll verify your email before creating your account.{% endif %}</p></div>
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <form method="post" class="auth-form">{% csrf_token %}
+      <label>{% if is_fa %}نام کاربری{% else %}Username{% endif %}<input name="username" autocomplete="username" required minlength="3" value="{{ form.username.value|default:'' }}" placeholder="{% if is_fa %}مثلاً alex_m{% else %}e.g. alex_m{% endif %}">{% for e in form.username.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</label>
+      <label>{% if is_fa %}ایمیل{% else %}Email address{% endif %}<input type="email" name="email" autocomplete="email" required value="{{ form.email.value|default:'' }}" placeholder="you@example.com">{% for e in form.email.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</label>
+      <div class="form-two"><label>{% if is_fa %}رمز عبور{% else %}Password{% endif %}<input type="password" name="password1" autocomplete="new-password" required minlength="8">{% for e in form.password1.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</label><label>{% if is_fa %}تکرار رمز{% else %}Confirm password{% endif %}<input type="password" name="password2" autocomplete="new-password" required minlength="8">{% for e in form.password2.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</label></div>
+      <button class="button button-dark button-full" type="submit">{% if is_fa %}ارسال کد تأیید{% else %}Send verification code{% endif %}<span>↗</span></button>
+    </form>
+    <p class="auth-switch">{% if is_fa %}از قبل حساب داری؟{% else %}Already have an account?{% endif %} <a href="{% url 'login' %}">{% if is_fa %}وارد شو{% else %}Sign in{% endif %}</a></p>
+  </section>
+</main>
+{% endblock %}

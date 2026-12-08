@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{% if is_fa %}تاریخچه — Nexa{% else %}History — Nexa{% endif %}{% endblock %}
+{% block content %}
+<main class="simple-page"><div class="page-intro"><span class="section-kicker">{% if is_fa %}آرشیو شخصی{% else %}YOUR ARCHIVE{% endif %}</span><h1>{% if is_fa %}هر گفت‌وگو، سر جای خودش.{% else %}Your work, kept together.{% endif %}</h1><p>{% if is_fa %}گفت‌وگوهای ذخیره‌شده را باز کن و ادامه بده.{% else %}Return to a previous conversation whenever you need it.{% endif %}</p></div><div class="history-list">{% for conversation in conversations %}<a class="history-row" href="{% url 'conversation' conversation.pk %}"><span class="history-date">{{ conversation.updated_at|date:"M d, Y" }}</span><span class="history-title">{{ conversation.title }}</span><span class="history-model">{{ conversation.model_label }}</span><span class="history-arrow">↗</span></a>{% empty %}<p class="empty-note">{% if is_fa %}هنوز گفت‌وگویی ذخیره نشده است.{% else %}No saved conversations yet.{% endif %}</p>{% endfor %}</div></main>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{% if is_fa %}تأیید ایمیل — Nexa{% else %}Verify email — Nexa{% endif %}{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block content %}
+<main class="auth-layout verify-layout">
+  <section class="auth-story"><a class="brand brand-large" href="{% url 'home' %}"><span class="brand-mark"><i></i><i></i><i></i></span><span>Nexa</span></a><span class="section-kicker">{% if is_fa %}تأیید امن ایمیل{% else %}A QUICK SECURITY CHECK{% endif %}</span><h1>{% if is_fa %}فقط یک قدم<br><em>تا شروع.</em>{% else %}One small step<br><em>before you begin.</em>{% endif %}</h1><p>{% if is_fa %}کد یک‌بارمصرف برای اطمینان از دسترسی تو به ایمیل ارسال می‌شود.{% else %}We use a one-time code to make sure you can access this email address.{% endif %}</p></section>
+  <section class="auth-panel"><div class="auth-heading"><span class="section-kicker">{% if is_fa %}مرحلهٔ دوم{% else %}STEP 02 OF 02{% endif %}</span><h2>{% if is_fa %}ایمیلت را تأیید کن{% else %}Check your inbox{% endif %}</h2><p>{% if is_fa %}کد ۶ رقمی ارسال‌شده به{% else %}Enter the six-digit code sent to{% endif %} <strong>{{ email }}</strong></p></div>
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <form method="post" class="auth-form">{% csrf_token %}<label>{% if is_fa %}کد تأیید{% else %}Verification code{% endif %}<input class="otp-input" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" minlength="6" required autofocus placeholder="000000">{% for e in form.code.errors %}<small class="field-error">{{ e }}</small>{% endfor %}</label><button class="button button-dark button-full" type="submit">{% if is_fa %}تأیید و ساخت حساب{% else %}Verify and create account{% endif %}<span>↗</span></button></form>
+    <form method="post" action="{% url 'resend_code' %}" class="resend-form">{% csrf_token %}<span>{% if is_fa %}کد را دریافت نکردی؟{% else %}Didn't receive the email?{% endif %}</span><button type="submit" class="inline-link">{% if is_fa %}ارسال دوباره{% else %}Resend code{% endif %}</button></form>
+    <p class="auth-switch"><a href="{% url 'register' %}">{% if is_fa %}بازگشت{% else %}Start over{% endif %}</a></p>
+  </section>
+</main>
+{% endblock %}

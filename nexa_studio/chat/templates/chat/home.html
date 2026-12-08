@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Nexa — Workspace{% endblock %}
+{% block body_class %}workspace-page{% endblock %}
+{% block content %}
+<main class="workspace-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head"><span class="eyebrow">{% if is_fa %}فضای کاری شما{% else %}YOUR WORKSPACE{% endif %}</span><button class="icon-button mobile-close" id="sidebar-close" aria-label="Close sidebar">×</button></div>
+    {% if user.is_authenticated %}
+      <a class="button button-dark new-chat" href="{% url 'new_conversation' %}"><span>＋</span>{% if is_fa %}گفت‌وگوی تازه{% else %}New conversation{% endif %}</a>
+      <div class="sidebar-section-label">{% if is_fa %}اخیر{% else %}RECENT{% endif %}</div>
+      <div class="conversation-list">
+        {% for conversation in conversations %}
+          <div class="conversation-item"><a href="{% url 'conversation' conversation.pk %}"><span class="conversation-dot"></span><span class="conversation-title">{{ conversation.title }}</span></a><div class="conversation-actions"><button class="mini-action rename-chat" data-id="{{ conversation.pk }}" data-title="{{ conversation.title|escape }}" title="Rename">✎</button><button class="mini-action delete-chat" data-id="{{ conversation.pk }}" title="Delete">×</button></div></div>
+        {% empty %}<p class="sidebar-empty">{% if is_fa %}هنوز گفت‌وگویی ندارید.{% else %}Your conversations will appear here.{% endif %}</p>{% endfor %}
+      </div>
+    {% else %}
+      <div class="sidebar-promo"><span class="promo-number">01</span><h3>{% if is_fa %}یک فضای مرتب برای فکر کردن.{% else %}Room to think clearly.{% endif %}</h3><p>{% if is_fa %}مدل مناسب را انتخاب کنید و گفت‌وگو را شروع کنید.{% else %}Choose a model, bring a question, and keep your work in one place.{% endif %}</p><a href="{% url 'register' %}" class="button button-dark">{% if is_fa %}شروع رایگان{% else %}Get started{% endif %}</a></div>
+    {% endif %}
+    <div class="sidebar-foot"><span class="status-dot"></span><span>{% if is_fa %}محیط شخصی شما{% else %}Private workspace{% endif %}</span><span class="sidebar-version">v1.0</span></div>
+  </aside>
+  <section class="work-main">
+    <div class="workspace-toolbar"><button class="icon-button mobile-menu" id="sidebar-open" aria-label="Open sidebar">☰</button><div class="breadcrumb">{% if is_fa %}فضای کاری{% else %}Workspace{% endif %}<span>/</span><strong>{% if is_fa %}گفت‌وگوی جدید{% else %}New conversation{% endif %}</strong></div><div class="toolbar-spacer"></div><span class="saved-label"><i></i>{% if is_fa %}ذخیره خودکار{% else %}Auto-saved{% endif %}</span></div>
+    <div class="model-strip">
+      <div class="model-strip-heading"><span>{% if is_fa %}مدل را انتخاب کنید{% else %}CHOOSE A MODEL{% endif %}</span><span class="model-count">{{ free_models|length }} {% if is_fa %}مدل فعال{% else %}available{% endif %}</span></div>
+      <div class="model-options">
+        {% for model in free_models %}
+          <a class="model-option {% if forloop.first %}selected{% endif %}" href="{% url 'new_conversation' %}?model={{ model.id|urlencode }}" style="--model-accent:{{ model.accent }}"><span class="model-monogram">{{ model.name|slice:":1" }}</span><span class="model-option-copy"><strong>{{ model.name }}</strong><small>{{ model.provider }}</small></span><span class="model-check">↗</span></a>
+        {% endfor %}
+      </div>
+      <div class="locked-models" aria-label="More models coming later">
+        {% for model in paid_models %}<span class="locked-model" title="{% if is_fa %}در نسخه‌های بعدی فعال می‌شود{% else %}Available in a future version{% endif %}"><span class="lock-glyph">⌑</span>{{ model.name }} <small>{% if is_fa %}به‌زودی{% else %}Soon{% endif %}</small></span>{% endfor %}
+      </div>
+    </div>
+    <div class="welcome-stage">
+      <div class="welcome-copy"><span class="section-kicker">{% if is_fa %}ایده‌ها از اینجا شروع می‌شوند{% else %}A CLEARER WAY TO THINK{% endif %}</span><h1>{% if is_fa %}فکر بزرگ‌تر.<br><em>فضای خلوت‌تر.</em>{% else %}Good questions<br><em>deserve room.</em>{% endif %}</h1><p>{% if is_fa %}مدل مناسب را انتخاب کن، مسئله‌ات را بنویس و از جایی که هستی ادامه بده.{% else %}A considered space for your ideas, research and everyday problem-solving. Pick a model and begin wherever you are.{% endif %}</p>
+        <div class="welcome-actions"><a class="button button-dark" href="{% if user.is_authenticated %}{% url 'new_conversation' %}{% else %}{% url 'register' %}{% endif %}">{% if is_fa %}شروع گفت‌وگو{% else %}Start a conversation{% endif %}<span>↗</span></a><span class="micro-note">{% if is_fa %}بدون شلوغی، فقط تمرکز{% else %}Less noise. More focus.{% endif %}</span></div>
+      </div>
+      <div class="editorial-card"><div class="editorial-top"><span>{% if is_fa %}یادداشت روز{% else %}A NOTE TO SELF{% endif %}</span><span>№ 001</span></div><div class="editorial-line"></div><blockquote>{% if is_fa %}«وضوح، نتیجهٔ حذف چیزهای اضافی است.»{% else %}“Clarity is often what remains after the unnecessary is removed.”{% endif %}</blockquote><div class="editorial-bottom"><span>THE NEXA PRINCIPLE</span><span class="editorial-mark">N.</span></div></div>
+    </div>
+    <div class="workspace-footer"><span>DESIGNED FOR THOUGHTFUL WORK</span><span>EN / FA <i>·</i> LOCAL-FIRST</span></div>
+  </section>
+</main>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'chat/js/workspace.js' %}"></script>{% endblock %}
